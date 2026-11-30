@@ -640,13 +640,14 @@ export function ChromeMacStage({
 
           {/* Toast with 5-second Undo */}
           {toast && (
-            <div className="ws-toast" role="status" aria-live="polite">
+            <div className={`ws-toast${toast.canUndo ? ' has-undo' : ''}`} role="status" aria-live="polite">
               <span>{toast.msg}</span>
               {toast.canUndo && (
                 <button type="button" className="ws-toast-undo" onClick={handleUndo}>
                   {lang === 'es' ? 'Deshacer' : 'Undo'}
                 </button>
               )}
+              {toast.canUndo && <span className="ws-toast-bar" aria-hidden="true" />}
             </div>
           )}
 

@@ -41,6 +41,28 @@ export function FoldyLanding() {
   }, []);
 
   useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!nodes.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((n) => n.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    nodes.forEach((n) => io.observe(n));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
     window.localStorage.setItem('foldy_landing_lang', lang);
     document.documentElement.lang = lang;
   }, [lang]);
@@ -267,7 +289,7 @@ export function FoldyLanding() {
 
             <div className="spreads">
               {/* Spread 1 */}
-              <article className="spread">
+              <article className="spread" data-reveal="">
                 <div className="spread-copy">
                   <h3>{dict.s1Title}</h3>
                   <p>{dict.s1Desc}</p>
@@ -319,7 +341,7 @@ export function FoldyLanding() {
               </article>
 
               {/* Spread 2 */}
-              <article className="spread is-reversed">
+              <article className="spread is-reversed" data-reveal="">
                 <div className="spread-copy">
                   <h3>{dict.s2Title}</h3>
                   <p>{dict.s2Desc}</p>
@@ -362,7 +384,7 @@ export function FoldyLanding() {
               </article>
 
               {/* Spread 3 */}
-              <article className="spread">
+              <article className="spread" data-reveal="">
                 <div className="spread-copy">
                   <h3>{dict.s3Title}</h3>
                   <p>{dict.s3Desc}</p>
@@ -416,7 +438,7 @@ export function FoldyLanding() {
               </article>
 
               {/* Spread 4 */}
-              <article className="spread is-reversed">
+              <article className="spread is-reversed" data-reveal="">
                 <div className="spread-copy">
                   <h3>{dict.s4Title}</h3>
                   <p>{dict.s4Desc}</p>
@@ -478,7 +500,7 @@ export function FoldyLanding() {
               <p className="section-desc">{dict.themesDesc}</p>
             </header>
 
-            <div className="themes-layout">
+            <div className="themes-layout" data-reveal="">
               <div className="theme-grid" role="radiogroup" aria-label="10 estilos visuales de Foldy">
                 {THEMES.map((theme) => (
                   <button
@@ -540,7 +562,7 @@ export function FoldyLanding() {
               <p className="section-desc">{dict.installDesc}</p>
             </header>
 
-            <div className="install-grid">
+            <div className="install-grid" data-reveal="">
               <article className="install-panel">
                 <div>
                   <div className="install-panel-head">
@@ -620,7 +642,7 @@ export function FoldyLanding() {
         {/* Sync Banner */}
         <section className="section" id="sync">
           <div className="container">
-            <div className="sync-panel">
+            <div className="sync-panel" data-reveal="">
               <div>
                 <h2>{dict.syncTitle}</h2>
                 <p>{dict.syncDesc}</p>
