@@ -113,20 +113,20 @@ export function ThreeBackdrop({ accentHex, secondaryHex, lightMode = false }: Th
           vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
           vec2 ptr = (uPointer - 0.5) * vec2(aspect, 1.0);
 
-          float t = uTime * 0.095;
-          // Continuous gentle downward drift (+Y in UV space moves the pattern downward)
-          vec2 drift = vec2(0.0, t * 1.15 + uScroll * 0.75);
+          float t = uTime * 0.036;
+          // Ultra-slow, calm downward mist drift (+Y in UV space moves the pattern downward)
+          vec2 drift = vec2(0.0, t * 0.85 + uScroll * 0.55);
           vec2 sp = p * 0.78 + drift;
 
-          // Soft, broad domain warping for calm velvety silk flow
+          // Soft, broad domain warping for calm velvety mist flow
           vec2 q = vec2(
-            fbm(sp + vec2(0.0, t * 0.35)),
-            fbm(sp + vec2(3.4, 1.9 + t * 0.25))
+            fbm(sp + vec2(0.0, t * 0.22)),
+            fbm(sp + vec2(3.4, 1.9 + t * 0.16))
           );
 
           vec2 r = vec2(
-            fbm(sp * 1.05 + 1.15 * q + vec2(1.7, 5.2 + t * 0.3)),
-            fbm(sp * 1.05 + 1.15 * q + vec2(6.8, 2.4 + t * 0.2))
+            fbm(sp * 1.05 + 1.15 * q + vec2(1.7, 5.2 + t * 0.2)),
+            fbm(sp * 1.05 + 1.15 * q + vec2(6.8, 2.4 + t * 0.14))
           );
 
           float f = fbm(sp * 0.95 + 1.05 * r);
